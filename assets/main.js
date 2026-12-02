@@ -3,6 +3,24 @@
 
   document.documentElement.classList.add('js');
 
+  // Scroll progress
+  var bar = document.getElementById('progress-bar');
+  var ticking = false;
+  var paintProgress = function () {
+    if (bar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+    }
+    ticking = false;
+  };
+  var queueProgress = function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(paintProgress); }
+  };
+  paintProgress();
+  window.addEventListener('scroll', queueProgress, { passive: true });
+  window.addEventListener('resize', queueProgress);
+
   // Header border on scroll
   var header = document.getElementById('site-header');
   var onScroll = function () {
